@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ============ Musika design tokens — "the price board" ============
+   sisal page · field-green boards · maize-gold ledger figures        */
+:root {
+  --ink: #241e17;        /* dark soil — text */
+  --ink-soft: #6d6558;   /* dry grass — secondary text */
+  --paper: #f2f0e6;      /* sisal — page background */
+  --board: #1e5137;      /* field green — card/board */
+  --board-deep: #143a27; /* board shadow edge */
+  --maize: #e2ab1d;      /* maize gold — prices, accents */
+  --maize-soft: #f6e7bd;
+  --clay: #b4552d;       /* clay red — falls, alerts, dearest */
+  --leaf: #3e8e5a;       /* rises, cheapest */
+  --line: #ddd8c8;       /* hairline on paper */
+  --chart-1: #1e5137;
+  --chart-2: #b4552d;
+  --chart-3: #e2ab1d;
+  --chart-4: #46629c;
+  color-scheme: light;
+}
+
+html { background: var(--paper); }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display { font-family: var(--font-display), serif; }
+.font-figures { font-family: var(--font-mono), monospace; font-variant-numeric: tabular-nums; }
+
+/* ---- price board card (the signature) ---- */
+.board {
+  background: var(--board);
+  color: #f3efe2;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--board-deep), 0 6px 14px rgba(20, 58, 39, 0.18);
+  padding: 0.85rem;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+a.board:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--board-deep), 0 10px 20px rgba(20, 58, 39, 0.25);
+}
+.board .price { color: var(--maize); }
+.board .label { color: #cfe3d3; font-size: 0.72rem; letter-spacing: 0.02em; }
+.board .meta { color: #9dbfa6; font-size: 0.65rem; }
+
+/* ---- paper panels ---- */
+.panel {
+  background: #fbfaf4;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* ---- controls ---- */
+.pill {
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  background: #e7e3d3;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.pill:hover { background: #ded9c5; }
+.pill.active {
+  background: var(--board);
+  color: var(--maize);
+  border-color: var(--board);
+  font-weight: 600;
+}
+.field {
+  background: #fbfaf4;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.42rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.field:focus { outline: 2px solid var(--maize); outline-offset: 1px; }
+.btn-primary {
+  background: var(--board);
+  color: var(--maize);
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.btn-primary:hover { background: var(--board-deep); }
+.btn-primary:disabled { opacity: 0.5; }
+
+.up { color: var(--leaf); }
+.down { color: var(--clay); }
+.gold { color: var(--maize); }
+
+/* demo-data ribbon */
+.ribbon {
+  background: var(--maize-soft);
+  color: #6d4f07;
+  border-bottom: 1px solid #e6d49a;
+  font-size: 0.75rem;
+}
+
+/* leaflet container sizing */
+.leaflet-container { border-radius: 12px; }
