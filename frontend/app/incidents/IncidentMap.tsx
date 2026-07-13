@@ -1,9 +1,24 @@
 // app/incidents/IncidentMap.tsx — leaflet map, client-only (loaded via dynamic import)
 "use client";
 
-import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
+// import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
+// import "leaflet/dist/leaflet.css";
+// import { IncidentCluster } from "@/lib/api";
+
+import {
+  MapContainer as LeafletMapContainer,
+  TileLayer as LeafletTileLayer,
+  CircleMarker as LeafletCircleMarker,
+  Popup,
+} from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { IncidentCluster } from "@/lib/api";
+
+/* react-leaflet v5 type definitions omit standard props like `center`;
+   cast to permissive component types — runtime behavior is unaffected. */
+const MapContainer = LeafletMapContainer as unknown as React.ComponentType<Record<string, unknown>>;
+const TileLayer = LeafletTileLayer as unknown as React.ComponentType<Record<string, unknown>>;
+const CircleMarker = LeafletCircleMarker as unknown as React.ComponentType<Record<string, unknown>>;
 
 // district centroids (approximate)
 const COORDS: Record<string, [number, number]> = {

@@ -103,7 +103,7 @@ function Explorer() {
                    tickFormatter={(v: number) => `$${v.toFixed(2)}`} />
             <Tooltip
               contentStyle={{ background: "#fbfaf4", border: "1px solid var(--line)", borderRadius: 8 }}
-              formatter={(v: number) => [`$${v.toFixed(2)}/${commodity?.default_unit ?? ""}`]}
+              formatter={(v: unknown) => [`$${Number(v).toFixed(2)}/${commodity?.default_unit ?? ""}`]}
             />
             <Legend />
             {marketNames.map((name, i) => (
